@@ -11,6 +11,10 @@ This rule is for the [Node.js markdownlint library][markdownlint] and its associ
 It enforces that any heading ending in a number (e.g., `## 1`, `## Test 42`) must be unique across the entire Markdown document.
 Headings after the ones above need to be, for example, `## 2` and `### Test 101`.
 
+Headings are compared by their ID: the custom ID if one is given (e.g., `## Introduction {#intro-1}`), otherwise the ID generated from the text the way GitHub (and [MD051]) does it: lower case, punctuation removed, spaces replaced by `-`.
+So `## Test 1`, `## test 1` and `## Whatever {#test-1}` all count as the same heading, while `## Test 11 {#t11}` and `## Test 11 {#t12}` do not.
+Duplicate IDs are reported and auto-fixed in the same way as numbered headings.
+
 ### Auto-fix / Quick Fix
 
 This rule supports auto-fixing duplicate numbered headings:
@@ -108,6 +112,13 @@ Please ensure your code passes linting and tests before submitting.
 
 ## Changelog
 
+### 1.3.0
+
+#### New Features
+
+Headings are compared by their ID: the custom ID (`{#id}`) if one is given, otherwise the GitHub-style ID generated from the text.
+IDs must be unique in the document like numbered headings.
+
 ### 1.2.0
 
 #### New Features
@@ -134,3 +145,4 @@ MIT
 [markdownlint]: <https://github.com/DavidAnson/markdownlint>
 [vscode-markdownlint]: <https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint>
 [MD024]: <https://github.com/DavidAnson/markdownlint/blob/main/doc/md024.md>
+[MD051]: <https://github.com/DavidAnson/markdownlint/blob/main/doc/md051.md>
