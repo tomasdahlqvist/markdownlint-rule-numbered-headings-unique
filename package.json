@@ -13,7 +13,6 @@
 	},
 	"exports": "./index.cjs",
 	"scripts": {
-		"audit": "audit-ci --config audit-ci.jsonc",
 		"lint": "markdownlint-cli2 *.md && eslint --max-warnings 0",
 		"test": "npm run lint && node --test --experimental-test-coverage",
 		"spellcheck": "cspell --config .cspell.json **/*.md"
@@ -33,7 +32,6 @@
 	],
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
-		"audit-ci": "^8.0.1",
 		"cspell": "^10.7.0",
 		"eslint": "^10.0.1",
 		"markdownlint-cli2": "^0.24.2"
