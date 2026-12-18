@@ -12,29 +12,30 @@ jobs:
   check-links:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: JustinBeckwith/linkinator-action@v1.11.0
+    - uses: actions/checkout@v6
+    - uses: JustinBeckwith/linkinator-action@v2.5.0
       with:
         paths: '*.md'
         concurrency: 1
-        retry: 3
+        retry: true
 
   check-spelling:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
       with:
-        node-version: current
-    - run: npm ci
+        node-version: '24'
+    - run: npm ci --no-audit
     - run: npx cspell --config .cspell.json '**/*.md'
 
   run-tests:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
       with:
-        node-version: current
-    - run: npm ci
+        node-version: '24'
+    - run: npm ci --no-audit
+    - run: npm run audit
     - run: npm test

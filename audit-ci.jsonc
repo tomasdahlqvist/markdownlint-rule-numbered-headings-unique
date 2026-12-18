@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/IBM/audit-ci/main/docs/schema.json",
+  "low": true,
+  "report-type": "summary",
+  "show-found": false,
+  "allowlist": [
+    {
+      "GHSA-238p-pmpm-9mq7|markdownlint-cli2>markdownlint>micromark-extension-math>katex": {
+        "notes": "Accepted for the development-only Markdown linting dependency until upstream updates KaTeX."
+      }
+    }
+  ]
+}

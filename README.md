@@ -105,6 +105,16 @@ To run the tests:
 npm test
 ```
 
+To audit development dependencies with the documented exception:
+
+```sh
+npm run audit
+```
+
+CI checks the audit on pull requests and branch pushes, except Dependabot branch pushes; publishing remains independent of CI.
+The exception in `audit-ci.jsonc` applies only to the listed advisory and dependency path.
+The audit summary includes npm's raw counts, including accepted advisories; the pass or fail result accounts for the exception.
+
 ## Contributing
 
 Pull requests and issues are welcome!
