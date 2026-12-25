@@ -26,7 +26,7 @@ jobs:
         python -m unittest discover --start-directory tests --verbose
         python -m pip install --upgrade build
         python -m build
-    - uses: actions/upload-artifact@v6
+    - uses: actions/upload-artifact@v7
       with:
         name: python-distributions
         path: dist/
