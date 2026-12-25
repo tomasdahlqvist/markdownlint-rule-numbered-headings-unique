@@ -97,6 +97,35 @@ To use a direct path, you can still reference index.cjs if needed:
 If using the [`markdownlint` extension for VS Code][vscode-markdownlint], install this package in your workspace and the rule will be auto-discovered.
 For advanced usage, see the markdownlint-cli2 examples above or refer to the extension documentation.
 
+### With PyMarkdownLnt
+
+A companion plugin is available for [PyMarkdownLnt][pymarkdownlnt].
+It reports the same duplicate numbered heading IDs as the markdownlint rule.
+The PyMarkdownLnt plugin currently reports violations but does not auto-fix them.
+It requires Python 3.11 or later.
+
+Install the plugin:
+
+```sh
+python -m pip install pymarkdownlnt-rule-numbered-headings-unique
+```
+
+PyMarkdownLnt loads third-party plugins by file path. Find the installed plugin path:
+
+```sh
+python -c "import pathlib, pymarkdownlnt_rule_numbered_headings_unique as p; print(pathlib.Path(p.__file__).with_name('rule_nhu_001.py'))"
+```
+
+Then load that path when running PyMarkdownLnt:
+
+```sh
+pymarkdown --add-plugin <plugin-path> scan *.md
+```
+
+For permanent setup, add the plugin's installed path to `plugins.additional_paths`
+in your PyMarkdown configuration. The rule ID is `NHU001` and it is enabled by
+default.
+
 ## Testing
 
 To run the tests:
@@ -105,12 +134,37 @@ To run the tests:
 npm test
 ```
 
+The PyMarkdownLnt plugin tests run with:
+
+```sh
+python -m pip install .
+python -m unittest discover --start-directory tests --verbose
+```
+
+## Publishing the PyMarkdownLnt Plugin
+
+The Python package is versioned independently from the npm package. To publish
+version `X.Y.Z`, update `project.version` in `pyproject.toml`, create the
+`pymarkdown-vX.Y.Z` tag, and push it. The GitHub Actions workflow builds the
+distribution and publishes it to PyPI using trusted publishing.
+
+Before the first release, configure a PyPI trusted publisher for this GitHub
+repository, using workflow `.github/workflows/publish-python.yml` and the
+`pypi` environment. No PyPI API token is needed.
+
 ## Contributing
 
 Pull requests and issues are welcome!
 Please ensure your code passes linting and tests before submitting.
 
 ## Changelog
+
+### PyMarkdownLnt plugin 0.1.0
+
+#### New Features
+
+Initial PyMarkdownLnt plugin release. It reports duplicate numbered heading IDs
+using rule `NHU001`.
 
 ### 1.3.0
 
@@ -146,3 +200,4 @@ MIT
 [vscode-markdownlint]: <https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint>
 [MD024]: <https://github.com/DavidAnson/markdownlint/blob/main/doc/md024.md>
 [MD051]: <https://github.com/DavidAnson/markdownlint/blob/main/doc/md051.md>
+[pymarkdownlnt]: <https://github.com/jackdewinter/pymarkdown>

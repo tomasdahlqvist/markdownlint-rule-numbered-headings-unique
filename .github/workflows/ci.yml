@@ -38,3 +38,16 @@ jobs:
         node-version: '24'
     - run: npm ci --no-audit
     - run: npm test
+
+  test-pymarkdownlnt-plugin:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.14']
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v6
+      with:
+        python-version: ${{ matrix.python-version }}
+    - run: python -m pip install .
+    - run: python -m unittest discover --start-directory tests --verbose

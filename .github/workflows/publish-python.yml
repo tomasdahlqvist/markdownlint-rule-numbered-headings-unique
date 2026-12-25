@@ -1,0 +1,50 @@
+name: Publish PyMarkdownLnt plugin to PyPI
+
+on:
+  push:
+    tags:
+      - 'pymarkdown-v*.*.*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.11'
+    - name: Verify release tag matches package version
+      run: |
+        expected_tag="pymarkdown-v$(python -c 'import tomllib; from pathlib import Path; print(tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"])')"
+        test "$GITHUB_REF_NAME" = "$expected_tag"
+    - name: Build distributions
+      run: |
+        python -m pip install .
+        python -m unittest discover --start-directory tests --verbose
+        python -m pip install --upgrade build
+        python -m build
+    - uses: actions/upload-artifact@v6
+      with:
+        name: python-distributions
+        path: dist/
+        if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/pymarkdownlnt-rule-numbered-headings-unique
+    permissions:
+      id-token: write
+    steps:
+    - uses: actions/download-artifact@v7
+      with:
+        name: python-distributions
+        path: dist/
+    - uses: pypa/gh-action-pypi-publish@release/v1
+      with:
+        packages-dir: dist/

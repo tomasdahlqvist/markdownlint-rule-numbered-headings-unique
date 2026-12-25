@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pymarkdownlnt-rule-numbered-headings-unique"
+version = "0.1.0"
+description = "A PyMarkdownLnt plugin requiring numbered headings to be unique"
+readme = "PYMARKDOWN.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Tomas Dahlqvist" },
+]
+keywords = ["pymarkdownlnt", "markdown", "headings", "lint", "plugin"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Documentation",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  "pymarkdownlnt>=0.9.43,<1",
+]
+
+[project.urls]
+Homepage = "https://github.com/tomasdahlqvist/markdownlint-rule-numbered-headings-unique"
+Repository = "https://github.com/tomasdahlqvist/markdownlint-rule-numbered-headings-unique"
+Issues = "https://github.com/tomasdahlqvist/markdownlint-rule-numbered-headings-unique/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
