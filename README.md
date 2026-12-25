@@ -100,8 +100,7 @@ For advanced usage, see the markdownlint-cli2 examples above or refer to the ext
 ### With PyMarkdownLnt
 
 A companion plugin is available for [PyMarkdownLnt][pymarkdownlnt].
-It reports the same duplicate numbered heading IDs as the markdownlint rule.
-The PyMarkdownLnt plugin currently reports violations but does not auto-fix them.
+It reports duplicate numbered heading IDs and supports auto-fix.
 It requires Python 3.11 or later.
 
 Install the plugin:
@@ -121,6 +120,9 @@ Then load that path when running PyMarkdownLnt:
 ```sh
 pymarkdown --add-plugin <plugin-path> scan *.md
 ```
+
+Use `fix` instead of `scan` to fix supported duplicate headings.
+See the [PyMarkdownLnt guide](./PYMARKDOWN.md) for details.
 
 For permanent setup, add the plugin's installed path to `plugins.additional_paths`
 in your PyMarkdown configuration. The rule ID is `NHU001` and it is enabled by
@@ -159,12 +161,24 @@ Please ensure your code passes linting and tests before submitting.
 
 ## Changelog
 
+### PyMarkdownLnt plugin 0.2.0
+
+#### New Features
+
+Added auto-fix for duplicate numbered headings and custom IDs.
+
 ### PyMarkdownLnt plugin 0.1.0
 
 #### New Features
 
 Initial PyMarkdownLnt plugin release. It reports duplicate numbered heading IDs
 using rule `NHU001`.
+
+### 1.3.1
+
+#### Bug Fixes
+
+Fix custom IDs correctly when the ID also appears in a heading attribute.
 
 ### 1.3.0
 

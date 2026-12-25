@@ -4,7 +4,9 @@
 
 import assert from "node:assert";
 import test from "node:test";
-import { readFile, writeFile, copyFile, unlink } from "node:fs/promises";
+import { readFile, writeFile, copyFile, unlink, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import numberedHeadingsUnique from "../index.cjs";
 import { main as cli2 } from "markdownlint-cli2";
 
@@ -17,6 +19,7 @@ const numberedViolations = [
   'numbered-headings-unique-violations.md:55 error numbered-headings-unique Headings ending in a number must be unique in the document [Heading number "test-13" is not unique in the document.]',
 ];
 const customRules = numberedHeadingsUnique;
+const sharedCases = JSON.parse(await readFile("test/shared-cases.json", "utf8"));
 const paramsBase = {
   "argv": [ "numbered-headings-unique-violations.md" ],
   "directory": "test",
@@ -131,4 +134,33 @@ test("no issues in project files", async () => {
   };
   const result = await cli2(params);
   assert.equal(result, 0);
+});
+
+test("shared scan and fix cases", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "numbered-headings-"));
+  try {
+    /* eslint-disable no-await-in-loop */
+    for (const scenario of sharedCases) {
+      const file = join(directory, "document.md");
+      await writeFile(file, scenario.input);
+      const messages = [];
+      const params = {
+        argv: ["document.md"],
+        directory,
+        optionsOverride: {
+          customRules,
+          config: { default: false, "numbered-headings-unique": true }
+        },
+        logError: (message) => messages.push(message)
+      };
+      await cli2(params);
+      const lines = messages.map((message) => Number(/:(?<line>\d+) error/u.exec(message).groups.line));
+      assert.deepEqual(lines.sort((left, right) => left - right), scenario.violations, scenario.name);
+      await cli2({ ...params, optionsOverride: { ...params.optionsOverride, fix: true } });
+      assert.equal(await readFile(file, "utf8"), scenario.fixed, scenario.name);
+    }
+    /* eslint-enable no-await-in-loop */
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });

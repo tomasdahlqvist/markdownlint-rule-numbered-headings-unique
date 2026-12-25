@@ -5,8 +5,8 @@ IDs ending in numbers to be unique within each document. It supports both
 GitHub-style IDs generated from heading text and explicit heading IDs such as
 `{#release-1}`.
 
-The rule reports violations as `NHU001`. It currently reports duplicates but
-does not auto-fix them. Python 3.11 or later is required.
+The rule reports violations as `NHU001` and supports auto-fixing duplicates.
+Python 3.11 or later is required.
 
 ## Installation
 
@@ -25,6 +25,16 @@ Pass that path to PyMarkdownLnt:
 ```sh
 pymarkdown --add-plugin <plugin-path> scan *.md
 ```
+
+To fix duplicate numbers and custom IDs, use `fix` instead of `scan`:
+
+```sh
+pymarkdown --add-plugin <plugin-path> fix *.md
+```
+
+Fixes use the next available number above the current maximum for the same ID
+prefix, preserving leading zeros. Headings whose numeric suffix cannot be
+located safely are reported but left unchanged.
 
 For permanent setup, add the path to your PyMarkdown configuration:
 

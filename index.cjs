@@ -15,8 +15,8 @@ const headingKey = (inline) => {
   const content = inline.content.trim();
   const idMatch = headingId.exec(content);
   return idMatch ?
-    {key: idMatch.groups.id, text: idMatch.groups.id} :
-    {key: slugify(content), text: content};
+    {key: idMatch.groups.id, text: idMatch.groups.id, content, endOffset: idMatch.index + 2 + idMatch.groups.id.length} :
+    {key: slugify(content), text: content, content, endOffset: content.length};
 };
 
 const addLine = (map, key, entry) => {
@@ -37,13 +37,13 @@ const problemMap = (tokens) => {
     if (token.type === "heading_open") {
       const inline = tokens[idx + 1];
       if (inline && inline.type === "inline") {
-        const {key, text} = headingKey(inline);
+        const {key, text, content, endOffset} = headingKey(inline);
         const match = preNum.exec(key);
         if (match) {
           const prefix = match.groups.prefix || "";
           const number = parseInt(match.groups.num, 10);
           last.set(prefix, Math.max(last.get(prefix) || 0, number));
-          addLine(seen, key, {lineNumber: token.lineNumber, text});
+          addLine(seen, key, {lineNumber: token.lineNumber, text, content, endOffset});
         }
       }
     }
@@ -66,16 +66,16 @@ const rule = {
         const match = preNum.exec(key);
         const prefix = match.groups.prefix || "";
         const oldNum = match.groups.num;
-        entries.slice(1).forEach(({lineNumber, text}) => {
+        entries.slice(1).forEach(({lineNumber, text, content, endOffset}) => {
           const num = last.get(prefix) + 1;
           last.set(prefix, num);
           const fullLine = params.lines[lineNumber - 1];
-          // The number is at the end of the visible text, which the generated ID keeps
-          const numberStartColumn = fullLine.lastIndexOf(text) + text.length - oldNum.length + 1;
+          const contentStart = fullLine.lastIndexOf(content);
+          const numberStartColumn = contentStart + endOffset - oldNum.length + 1;
           onError({
             lineNumber,
             detail: `Heading number "${text}" is not unique in the document.`,
-            fixInfo: text.endsWith(oldNum) ? {
+            fixInfo: (text.endsWith(oldNum) && (contentStart >= 0)) ? {
               editColumn: numberStartColumn,
               deleteCount: oldNum.length,
               insertText: num.toString().padStart(oldNum.length, "0"),

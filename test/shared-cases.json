@@ -1,0 +1,50 @@
+[
+  {
+    "name": "padding and allocation above the maximum",
+    "input": "# Document\n\n## 001\n\n## 001\n\n## 005\n\n## 001\n",
+    "violations": [5, 9],
+    "fixed": "# Document\n\n## 001\n\n## 006\n\n## 005\n\n## 007\n"
+  },
+  {
+    "name": "case, levels and custom IDs",
+    "input": "# Document\n\n## Test 1\n\n### test-1\n\n## Other {#test-1}\n\n## Test 3\n",
+    "violations": [5, 7],
+    "fixed": "# Document\n\n## Test 1\n\n### test-4\n\n## Other {#test-5}\n\n## Test 3\n"
+  },
+  {
+    "name": "duplicate groups share a prefix",
+    "input": "# Document\n\n## Item 1\n\n## Item 2\n\n## Item 2\n\n## Item 1\n\n## Item 2\n",
+    "violations": [7, 9, 11],
+    "fixed": "# Document\n\n## Item 1\n\n## Item 2\n\n## Item 4\n\n## Item 3\n\n## Item 5\n"
+  },
+  {
+    "name": "setext headings and trailing closing hashes",
+    "input": "# Document\n\nRelease 2\n---------\n\n## Release 2 ##\n\nRelease 2\n---------\n",
+    "violations": [6, 8],
+    "fixed": "# Document\n\nRelease 2\n---------\n\n## Release 3 ##\n\nRelease 4\n---------\n"
+  },
+  {
+    "name": "nested headings and explicit ID attributes",
+    "input": "# Document\n\n> ## Case 03\n>\n> ## Case 03\n\n## Name {#case-03 .class}\n",
+    "violations": [5, 7],
+    "fixed": "# Document\n\n> ## Case 03\n>\n> ## Case 04\n\n## Name {#case-05 .class}\n"
+  },
+  {
+    "name": "inline formatting and separate prefixes",
+    "input": "# Document\n\n## **Task** 1\n\n## **Task** 1\n\n## Work 4\n\n## Work 4\n",
+    "violations": [5, 9],
+    "fixed": "# Document\n\n## **Task** 1\n\n## **Task** 2\n\n## Work 4\n\n## Work 5\n"
+  },
+  {
+    "name": "custom ID repeated in attributes",
+    "input": "# Document\n\n## First {#task-1}\n\n## Next {#task-1 .task-1} ##\n",
+    "violations": [5],
+    "fixed": "# Document\n\n## First {#task-1}\n\n## Next {#task-2 .task-1} ##\n"
+  },
+  {
+    "name": "nonfixable punctuation and unrelated numbers",
+    "input": "# Document\n\n## Item 1\n\n## Item 1.\n\n## Item 9\n\n## Other 4\n\n```\n## Item 1\n```\n",
+    "violations": [5],
+    "fixed": "# Document\n\n## Item 1\n\n## Item 1.\n\n## Item 9\n\n## Other 4\n\n```\n## Item 1\n```\n"
+  }
+]
